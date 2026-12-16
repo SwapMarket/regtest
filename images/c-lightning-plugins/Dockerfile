@@ -8,10 +8,10 @@ ARG BITCOIN_VERSION=latest
 FROM --platform=linux/amd64 boltz/bitcoin-core:${BITCOIN_VERSION} AS bitcoin-core
 
 FROM --platform=linux/amd64 ubuntu:${UBUNTU_VERSION} AS builder
-ARG CLN_VERSION=26.12
+ARG CLN_VERSION=26.12.1
 # sha256 of clightning-v${CLN_VERSION}-static-amd64.tar.xz, from
 # SHA256SUMS-v${CLN_VERSION}. Update this whenever CLN_VERSION changes.
-ARG CLN_SHA256=441a2b5fba5b5fd7e6e3e09ee55b697fa63108058a7f5e9ee206a2f1ae0f61d0
+ARG CLN_SHA256=127482f4594190bb2ba5665d9d5aa261689e942cd58c104e0522c7ee118328e5
 ARG HOLD_VERSION=v0.3.3
 ARG CLNURL_VERSION=v0.1.0
 
