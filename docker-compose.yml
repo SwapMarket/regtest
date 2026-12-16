@@ -354,6 +354,12 @@ services:
     hostname: bitcoind
     restart: always
     image: ${BITCOIN_CORE_IMAGE}
+    # Built locally when the image is missing, so no registry is needed
+    build:
+      context: ./images/bitcoin-core
+      args:
+        BITCOIN_CORE_VERSION: ${BITCOIN_CORE_VERSION}
+        BITCOIN_CORE_SHA256: ${BITCOIN_CORE_SHA256}
     user: '${UID:-1000}:${GID:-1000}'
     command:
       - -regtest
